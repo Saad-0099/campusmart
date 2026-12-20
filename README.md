@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CampusMart
 
-## Getting Started
+A campus marketplace built with Next.js (App Router), TypeScript, Tailwind CSS, PostgreSQL and Drizzle ORM.
 
-First, run the development server:
+## Setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install Node.js 20.12 or newer.
+2. Run `npm install`.
+3. Create a PostgreSQL database, for example a free one on https://neon.com.
+4. Copy `.env.example` to `.env.local` and fill in the values.
+5. Run `npm run db:migrate` to create the tables.
+6. Run `npm run db:seed` to add test data. **This deletes all existing rows first.**
+7. Run `npm run dev` and open http://localhost:3000.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The seed creates `admin@campus.test`, `vendor1@campus.test` to `vendor60@campus.test` and
+`buyer1@campus.test` to `buyer500@campus.test`. The password is always `password123`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` / `npm start` | Build and run the production version (the build reads the database) |
+| `npm run lint` | Check the code style |
+| `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
+| `npm run db:migrate` | Apply the migrations |
+| `npm run db:seed` | Delete all rows and add test data |
+| `npm test` | Unit tests of the filters, validation, prices and order status |
+| `npm run test:e2e` | Chrome registers a buyer, searches, reserves and opens the order |
+| `npm run db:performance` | Query speed with and without indexes, N+1, and pagination |
+| `npm run test:reserve` | 20 buyers reserve the last unit at the same moment: exactly one succeeds |
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+| Name | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Public address of the site, used in metadata and the sitemap |
+| `DATABASE_URL` | PostgreSQL connection string (secret) |
+| `REVALIDATE_SECRET` | Protects `POST /api/revalidate` (secret) |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob store for product images (secret, only needed on Vercel) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without a Blob token, uploaded images are saved in the `uploads` folder, which is not committed to Git.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The API routes write one JSON line per request, and queries slower than 200 ms are logged.

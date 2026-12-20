@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* All colours of the site. Change them here and every page follows. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-page: #0b0e13;
+  --color-surface: #151a22;
+  --color-raised: #202733;
+  --color-line: #343d4c;
+  --color-ink: #f5f7fa;
+  --color-muted: #b4bfcd;
+  --color-accent: #ffc233;
+  --color-on-accent: #17120a;
+  --color-danger: #ff9a8f;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: var(--font-inter);
+  --animate-fade-in: fade-in 0.3s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Dark scrollbars, dropdowns and date fields */
+:root { color-scheme: dark; }
+
+/* Small reusable styles, so the same long class list is not repeated everywhere */
+@layer components {
+  .btn { @apply inline-block cursor-pointer rounded-lg bg-accent px-5 py-2.5 text-center font-semibold text-on-accent transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-outline { @apply inline-block cursor-pointer rounded-lg border border-line px-5 py-2.5 text-center font-semibold transition hover:border-accent hover:text-accent; }
+  .link { @apply cursor-pointer text-accent underline underline-offset-4 hover:no-underline; }
+  .card { @apply rounded-xl border border-line bg-surface p-5; }
+  .input { @apply mt-1 block w-full rounded-lg border border-line bg-page px-3 py-2.5 text-ink placeholder:text-muted hover:border-muted; }
+  .page-title { @apply mb-6 text-3xl font-bold tracking-tight; }
+  .section-title { @apply mb-5 text-2xl font-bold tracking-tight; }
 }
+
+/* Visible focus for keyboard users */
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
