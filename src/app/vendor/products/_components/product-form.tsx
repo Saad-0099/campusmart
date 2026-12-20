@@ -1,4 +1,5 @@
 import { ActionForm } from "@/components/action-form";
+import { Field } from "@/components/field";
 import type { Category } from "@/lib/data";
 import { saveProduct } from "../actions";
 
@@ -12,10 +13,7 @@ export function ProductForm({ categories, product }: Props) {
   return (
     <div className="card max-w-lg">
       <ActionForm action={saveProduct.bind(null, product?.id ?? null)}>
-        <label className="block">
-          Title
-          <input name="title" required minLength={3} maxLength={100} defaultValue={product?.title} className="input" />
-        </label>
+        <Field label="Title" name="title" required minLength={3} maxLength={100} defaultValue={product?.title} />
         <label className="block">
           Description
           <textarea name="description" required minLength={10} maxLength={1000} rows={4} defaultValue={product?.description} className="input" />
@@ -28,14 +26,8 @@ export function ProductForm({ categories, product }: Props) {
             ))}
           </select>
         </label>
-        <label className="block">
-          Price (Rs)
-          <input name="price" type="number" min="1" max="1000000" step="0.01" required defaultValue={product && product.priceCents / 100} className="input" />
-        </label>
-        <label className="block">
-          Stock
-          <input name="stock" type="number" min="0" max="10000" required defaultValue={product?.stock} className="input" />
-        </label>
+        <Field label="Price (Rs)" name="price" type="number" min="1" max="1000000" step="0.01" required defaultValue={product && product.priceCents / 100} />
+        <Field label="Stock" name="stock" type="number" min="0" max="10000" required defaultValue={product?.stock} />
         <div className="flex gap-3">
           <button name="intent" value="save" className="btn">Save</button>
           <button name="intent" value="publish" className="btn">Publish now</button>

@@ -1,4 +1,5 @@
 import { ActionForm } from "@/components/action-form";
+import { Field } from "@/components/field";
 import { Stats } from "@/components/stats";
 import { formatPrice } from "@/lib/format";
 import { getVendorStats } from "@/lib/live-data";
@@ -24,10 +25,7 @@ export default async function DashboardPage() {
       <section className="card mt-6 max-w-lg">
         <h2 className="mb-4 font-semibold">Shop profile</h2>
         <ActionForm action={updateProfile}>
-          <label className="block">
-            Shop name
-            <input name="name" required minLength={3} maxLength={50} defaultValue={vendor.name} className="input" />
-          </label>
+          <Field label="Shop name" name="name" required minLength={3} maxLength={50} defaultValue={vendor.name} />
           <label className="block">
             Description
             <textarea name="description" required minLength={10} maxLength={500} rows={3} defaultValue={vendor.description} className="input" />

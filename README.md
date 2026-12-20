@@ -2,6 +2,8 @@
 
 A campus marketplace built with Next.js (App Router), TypeScript, Tailwind CSS, PostgreSQL and Drizzle ORM.
 
+Live site: https://campusmartt-dun.vercel.app
+
 ## Setup
 
 1. Install Node.js 20.12 or newer.

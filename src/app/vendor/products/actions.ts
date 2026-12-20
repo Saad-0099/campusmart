@@ -1,13 +1,13 @@
 "use server";
 
 import { and, eq } from "drizzle-orm";
-import { refresh, revalidateTag, updateTag } from "next/cache";
+import { refresh, revalidateTag } from "next/cache";
 import { notFound, redirect } from "next/navigation";
 import { db } from "@/db";
 import { productImages, products } from "@/db/schema";
 import { deleteImage, MAX_IMAGES, saveImage } from "@/lib/images";
 import { getProductImages, getVendorProduct } from "@/lib/live-data";
-import { removeProduct, tagsFor } from "@/lib/products";
+import { refreshProduct, removeProduct, tagsFor } from "@/lib/products";
 import { getCurrentVendor } from "@/lib/session";
 import { productSchema } from "@/lib/validation";
 
@@ -42,10 +42,8 @@ export async function saveProduct(productId: number | null, previous: unknown, f
     : await db.insert(products).values({ ...values, vendorId: vendor.id }).returning();
   if (!saved) return "Product not found";
 
-  for (const tag of tagsFor(saved.id, vendor.slug)) {
-    if (publishNow) updateTag(tag); // visitors see the change immediately
-    else revalidateTag(tag, "max"); // one visitor may still see old data while the new data loads
-  }
+  if (publishNow) refreshProduct(saved.id, vendor.slug); // visitors see the change immediately
+  else for (const tag of tagsFor(saved.id, vendor.slug)) revalidateTag(tag, "max"); // updates in the background
   redirect("/vendor/products");
 }
 
@@ -65,7 +63,7 @@ export async function addImage(productId: number, previous: unknown, formData: F
 
   const lastPosition = images.at(-1)?.position ?? 0;
   await db.insert(productImages).values({ productId, url: result.url, position: lastPosition + 1 });
-  for (const tag of tagsFor(productId, vendor.slug)) updateTag(tag);
+  refreshProduct(productId, vendor.slug);
   refresh();
 }
 
@@ -76,6 +74,6 @@ export async function removeImage(productId: number, imageId: number) {
     .where(and(eq(productImages.id, imageId), eq(productImages.productId, productId)))
     .returning();
   if (removed) await deleteImage(removed.url);
-  for (const tag of tagsFor(productId, vendor.slug)) updateTag(tag);
+  refreshProduct(productId, vendor.slug);
   refresh();
 }

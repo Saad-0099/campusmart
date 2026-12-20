@@ -1,5 +1,6 @@
 import Form from "next/form";
 import Link from "next/link";
+import { Field } from "@/components/field";
 import type { Filters } from "@/lib/filters";
 import type { Category } from "@/lib/data";
 
@@ -18,14 +19,8 @@ export function FilterForm({ filters, categories }: { filters: Filters; categori
           ))}
         </select>
       </label>
-      <label className="block">
-        Min price (Rs)
-        <input name="min" type="number" min="0" defaultValue={filters.min} className="input" />
-      </label>
-      <label className="block">
-        Max price (Rs)
-        <input name="max" type="number" min="0" defaultValue={filters.max} className="input" />
-      </label>
+      <Field label="Min price (Rs)" name="min" type="number" min="0" defaultValue={filters.min} />
+      <Field label="Max price (Rs)" name="max" type="number" min="0" defaultValue={filters.max} />
       <label className="block">
         Sort by
         <select name="sort" defaultValue={filters.sort} className="input">

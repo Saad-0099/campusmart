@@ -29,6 +29,7 @@
   .btn { @apply inline-block cursor-pointer rounded-lg bg-accent px-5 py-2.5 text-center font-semibold text-on-accent transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60; }
   .btn-outline { @apply inline-block cursor-pointer rounded-lg border border-line px-5 py-2.5 text-center font-semibold transition hover:border-accent hover:text-accent; }
   .link { @apply cursor-pointer text-accent underline underline-offset-4 hover:no-underline; }
+  .link-danger { @apply cursor-pointer text-danger underline underline-offset-4 hover:no-underline; }
   .card { @apply rounded-xl border border-line bg-surface p-5; }
   .input { @apply mt-1 block w-full rounded-lg border border-line bg-page px-3 py-2.5 text-ink placeholder:text-muted hover:border-muted; }
   .page-title { @apply mb-6 text-3xl font-bold tracking-tight; }

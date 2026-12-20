@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ActionForm } from "@/components/action-form";
+import { Field } from "@/components/field";
 import { getFeaturedProducts, getProduct } from "@/lib/data";
 import { toId } from "@/lib/filters";
 import { formatPrice, productImage } from "@/lib/format";
@@ -83,10 +84,7 @@ export default async function ProductPage({ params }: Props) {
           <StockBadge productId={product.id} />
           <div className="card my-5">
             <ActionForm action={reserveProduct.bind(null, product.id)}>
-              <label className="block">
-                Quantity
-                <input name="quantity" type="number" min="1" max="10" defaultValue="1" required className="input" />
-              </label>
+              <Field label="Quantity" name="quantity" type="number" min="1" max="10" defaultValue="1" required />
               <button className="btn w-full">Reserve</button>
             </ActionForm>
           </div>

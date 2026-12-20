@@ -19,7 +19,7 @@ export default async function EditProductPage({ params }: PageProps<"/vendor/pro
       <ProductForm product={product} categories={await getCategories()} />
       <ProductImages productId={product.id} />
       <form action={deleteProduct.bind(null, product.id)} className="mt-6">
-        <button className="cursor-pointer text-danger underline">Delete product</button>
+        <button className="link-danger">Delete product</button>
       </form>
     </>
   );

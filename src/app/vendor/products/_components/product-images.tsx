@@ -16,7 +16,7 @@ export async function ProductImages({ productId }: { productId: number }) {
           <li key={image.id}>
             <Image src={image.url} alt={`Photo ${index + 1}`} width={150} height={150} className="aspect-square rounded object-cover" />
             <form action={removeImage.bind(null, productId, image.id)}>
-              <button className="text-sm cursor-pointer text-danger underline">Remove<span className="sr-only"> photo {index + 1}</span></button>
+              <button className="text-sm link-danger">Remove<span className="sr-only"> photo {index + 1}</span></button>
             </form>
           </li>
         ))}
