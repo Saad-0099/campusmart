@@ -1,13 +1,14 @@
-// Saves uploaded product images: online (Vercel Blob) when its token exists,
-// otherwise in the local "uploads" folder. Vercel deletes local files, so production needs the token.
+// Saves uploaded product images: in Vercel Blob (online storage) on the live site,
+// and in the local "uploads" folder on your own computer. Vercel does not allow saving files on its servers.
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { del, put } from "@vercel/blob";
+import { log } from "./log";
 
 export const MAX_IMAGES = 5;
 const MAX_BYTES = 4 * 1024 * 1024; // 4 MB
-const online = Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const online = Boolean(process.env.VERCEL || process.env.BLOB_READ_WRITE_TOKEN); // Vercel sets VERCEL=1
 const folder = path.join(process.cwd(), "uploads");
 const VALID_NAME = /^[\w-]+\.(jpg|png|webp)$/; // no slashes, so nobody can read other folders
 const contentTypes = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
@@ -30,13 +31,18 @@ export async function saveImage(file: FormDataEntryValue | null): Promise<{ url:
   if (!type) return { error: "Only JPG, PNG and WebP images are allowed" };
   const name = `${randomUUID()}.${type}`; // our own name, never the name from the user
 
-  if (online) {
-    const blob = await put(name, bytes, { access: "public", contentType: contentTypes[type] });
-    return { url: blob.url };
+  try {
+    if (online) {
+      const blob = await put(name, bytes, { access: "public", contentType: contentTypes[type] });
+      return { url: blob.url };
+    }
+    await mkdir(folder, { recursive: true });
+    await writeFile(path.join(folder, name), bytes);
+    return { url: `/api/uploads/${name}` };
+  } catch (error) {
+    log("error", "image upload failed", { reason: String(error) }); // the exact reason is in the server logs
+    return { error: "The photo could not be saved. Please try again later." };
   }
-  await mkdir(folder, { recursive: true });
-  await writeFile(path.join(folder, name), bytes);
-  return { url: `/api/uploads/${name}` };
 }
 
 // Only for images in the local folder
